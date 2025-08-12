@@ -1,151 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giải Đấu Đấu Trường Chân Lý</title>
-    <!-- Thư viện Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Sử dụng font Inter cho văn bản -->
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0d121c;
-            color: #e2e8f0;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giải đấu Cờ - Đấu Trường AE</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    body { background: #f9fafb; font-family: 'Segoe UI', sans-serif; }
+    .navbar { background: linear-gradient(90deg, #000, #2c2c2c); }
+    .hero {
+      position: relative;
+      background: url('https://images.unsplash.com/photo-1549921296-3f4c43a1e63d') center/cover no-repeat;
+      min-height: 380px;
+      border-radius: .75rem;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.55);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+    }
+    .hero h1 {
+      font-size: 2.8rem; font-weight: 700;
+      text-shadow: 2px 2px 6px rgba(0,0,0,.7);
+    }
+    .hero p { font-size: 1.25rem; }
+    .info-list li {
+      padding: .85rem 1rem;
+      font-size: 1.05rem;
+    }
+    .prize-card {
+      border: 3px solid gold;
+      background: linear-gradient(180deg, #fffbe6, #fff5cc);
+      border-radius: .75rem;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 10px rgba(255,215,0,0.4); }
+      to { box-shadow: 0 0 25px rgba(255,215,0,0.8); }
+    }
+    .highlight { color: #d4af37; font-weight: bold; font-size: 1.5rem; }
+    footer { font-size: 0.9rem; }
+  </style>
 </head>
-<body class="bg-[#0d121c] text-gray-200">
+<body>
+  <nav class="navbar navbar-dark shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-warning" href="#"><i class="bi bi-trophy-fill me-2"></i>Giải Cờ AE</a>
+    </div>
+  </nav>
 
-    <!-- Phần chính trang - Hero Section -->
-    <header class="relative bg-cover bg-center h-screen flex items-center justify-center text-center p-4" 
-            style="background-image: url('https://placehold.co/1920x1080/0e1e2c/ffffff?text=Giải+Đấu+Đấu+Trường+Chân+Lý');">
-        <div class="absolute inset-0 bg-black opacity-70"></div>
-        <div class="relative z-10 max-w-4xl mx-auto">
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 drop-shadow-lg">
-                Giải Đấu Đấu Trường Chân Lý Mùa Hè 2024
-            </h1>
-            <p class="mt-4 text-lg sm:text-xl md:text-2xl font-light text-gray-300">
-                Hãy thể hiện chiến thuật đỉnh cao và giành lấy vinh quang!
-            </p>
-            <div class="mt-8 flex justify-center space-x-4">
-                <a href="#dang-ky" class="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-full shadow-lg hover:from-purple-700 hover:to-pink-700 transition duration-300 transform hover:scale-105">
-                    Đăng Ký Ngay
-                </a>
-                <a href="#thong-tin" class="px-6 py-3 bg-gray-700 text-gray-100 font-semibold rounded-full shadow-lg hover:bg-gray-600 transition duration-300 transform hover:scale-105">
-                    Xem Thêm
-                </a>
-            </div>
-        </div>
-    </header>
+  <main class="container my-5">
+    <div class="hero mb-5">
+      <div class="hero-content">
+        <h1>Giải đấu Cờ - Đấu Trường AE</h1>
+        <p>8 kỳ thủ tranh tài • 1 nhà vô địch duy nhất!</p>
+      </div>
+    </div>
 
-    <!-- Phần thông tin giải đấu -->
-    <section id="thong-tin" class="py-16 md:py-24 bg-[#141b29]">
-        <div class="container mx-auto px-4 max-w-6xl">
-            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12">Thông Tin Giải Đấu</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Card 1: Thời gian -->
-                <div class="bg-[#1c2438] p-6 rounded-2xl shadow-xl transition transform hover:-translate-y-2 duration-300">
-                    <h3 class="text-xl font-bold text-purple-400 mb-2">Thời Gian</h3>
-                    <p class="text-lg">Ngày bắt đầu: 15/08/2024</p>
-                    <p class="text-lg">Thời gian: 20:00 hàng ngày</p>
-                </div>
-                <!-- Card 2: Thể thức -->
-                <div class="bg-[#1c2438] p-6 rounded-2xl shadow-xl transition transform hover:-translate-y-2 duration-300">
-                    <h3 class="text-xl font-bold text-pink-400 mb-2">Thể Thức</h3>
-                    <p class="text-lg">Vòng loại: Thể thức Swiss</p>
-                    <p class="text-lg">Vòng chung kết: Bo7</p>
-                </div>
-                <!-- Card 3: Giải thưởng -->
-                <div class="bg-[#1c2438] p-6 rounded-2xl shadow-xl transition transform hover:-translate-y-2 duration-300">
-                    <h3 class="text-xl font-bold text-yellow-400 mb-2">Giải Thưởng</h3>
-                    <p class="text-lg">Hạng 1: 5.000.000 VNĐ</p>
-                    <p class="text-lg">Hạng 2: 2.000.000 VNĐ</p>
-                    <p class="text-lg">Hạng 3: 1.000.000 VNĐ</p>
-                </div>
-            </div>
+    <section class="text-center">
+      <h2 class="mb-4 fw-bold text-dark"><i class="bi bi-info-circle me-2"></i>Thông tin giải đấu</h2>
+      <div class="row justify-content-center">
+        <div class="col-md-5">
+          <ul class="list-group list-group-flush shadow-sm rounded">
+            <li class="list-group-item"><i class="bi bi-controller me-2 text-primary"></i><strong>Hình thức:</strong> PO3 (Best of 3)</li>
+            <li class="list-group-item"><i class="bi bi-people-fill me-2 text-success"></i><strong>Số lượng:</strong> 8 người</li>
+            <li class="list-group-item"><i class="bi bi-cash-coin me-2 text-warning"></i><strong>Phí tham gia:</strong> 20.000 VND / người</li>
+            <li class="list-group-item"><i class="bi bi-gem me-2 text-danger"></i><strong>Giải thưởng:</strong> 160.000 VND cho nhà vô địch</li>
+          </ul>
         </div>
+      </div>
     </section>
 
-    <!-- Phần Lịch thi đấu -->
-    <section id="lich-thi-dau" class="py-16 md:py-24 bg-[#0d121c]">
-        <div class="container mx-auto px-4 max-w-6xl">
-            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12">Lịch Thi Đấu</h2>
-            <div class="bg-[#1c2438] rounded-2xl shadow-xl p-6 overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-700">
-                    <thead class="bg-[#2a3449]">
-                        <tr>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Vòng</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Ngày</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Thời Gian</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Người chơi</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-700">
-                        <tr class="hover:bg-[#2a3449]">
-                            <td class="px-6 py-4 whitespace-nowrap">Vòng Loại 1</td>
-                            <td class="px-6 py-4 whitespace-nowrap">15/08/2024</td>
-                            <td class="px-6 py-4 whitespace-nowrap">20:00</td>
-                            <td class="px-6 py-4 whitespace-nowrap">Group A</td>
-                        </tr>
-                        <tr class="hover:bg-[#2a3449]">
-                            <td class="px-6 py-4 whitespace-nowrap">Vòng Loại 2</td>
-                            <td class="px-6 py-4 whitespace-nowrap">16/08/2024</td>
-                            <td class="px-6 py-4 whitespace-nowrap">20:00</td>
-                            <td class="px-6 py-4 whitespace-nowrap">Group B</td>
-                        </tr>
-                        <tr class="hover:bg-[#2a3449]">
-                            <td class="px-6 py-4 whitespace-nowrap">Bán Kết</td>
-                            <td class="px-6 py-4 whitespace-nowrap">20/08/2024</td>
-                            <td class="px-6 py-4 whitespace-nowrap">20:00</td>
-                            <td class="px-6 py-4 whitespace-nowrap">Top 16</td>
-                        </tr>
-                        <tr class="hover:bg-[#2a3449]">
-                            <td class="px-6 py-4 whitespace-nowrap">Chung Kết</td>
-                            <td class="px-6 py-4 whitespace-nowrap">25/08/2024</td>
-                            <td class="px-6 py-4 whitespace-nowrap">20:00</td>
-                            <td class="px-6 py-4 whitespace-nowrap">Top 8</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+    <section class="mt-5 text-center">
+      <h2 class="mb-4 fw-bold text-dark"><i class="bi bi-award me-2"></i>Giải thưởng</h2>
+      <div class="card prize-card mx-auto shadow" style="max-width: 350px;">
+        <div class="card-body">
+          <h3 class="card-title highlight">🏆 Nhà vô địch</h3>
+          <p class="display-5 fw-bold mb-2">160.000 VND</p>
+          <p class="mb-0">Người chiến thắng sẽ nhận toàn bộ giải thưởng.</p>
         </div>
+      </div>
     </section>
 
-    <!-- Phần Đăng ký -->
-    <section id="dang-ky" class="py-16 md:py-24 bg-[#141b29]">
-        <div class="container mx-auto px-4 max-w-2xl">
-            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-8">Đăng Ký Tham Gia</h2>
-            <div class="bg-[#1c2438] p-8 rounded-2xl shadow-xl">
-                <p class="text-center text-lg mb-6">Hãy điền thông tin của bạn để trở thành một phần của giải đấu!</p>
-                <form onsubmit="return false;" class="space-y-6">
-                    <div>
-                        <label for="username" class="block text-sm font-medium text-gray-400">Tên trong game</label>
-                        <input type="text" id="username" name="username" placeholder="Ví dụ: Faker" required class="mt-1 block w-full px-4 py-3 bg-[#2a3449] border border-gray-600 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition duration-200">
-                    </div>
-                    <div>
-                        <label for="email" class="block text-sm font-medium text-gray-400">Email</label>
-                        <input type="email" id="email" name="email" placeholder="Ví dụ: ban@email.com" required class="mt-1 block w-full px-4 py-3 bg-[#2a3449] border border-gray-600 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition duration-200">
-                    </div>
-                    <div>
-                        <label for="discord" class="block text-sm font-medium text-gray-400">Tên Discord</label>
-                        <input type="text" id="discord" name="discord" placeholder="Ví dụ: ten-discord#1234" class="mt-1 block w-full px-4 py-3 bg-[#2a3449] border border-gray-600 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition duration-200">
-                    </div>
-                    <div class="text-center">
-                        <button type="submit" class="w-full sm:w-auto px-8 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-full shadow-lg hover:from-purple-700 hover:to-pink-700 transition duration-300 transform hover:scale-105">
-                            Hoàn Tất Đăng Ký
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
+    <section class="mt-5 text-center">
+      <img src="https://images.unsplash.com/photo-1603217192530-1c188b9e74b3" class="img-fluid rounded shadow border border-3 border-light" alt="Chess Tournament">
     </section>
+  </main>
 
-    <!-- Phần chân trang - Footer -->
-    <footer class="bg-[#141b29] text-center p-6 border-t border-gray-700">
-        <p>&copy; 2024 Giải Đấu Đấu Trường Chân Lý. Bảo lưu mọi quyền.</p>
-        <p class="mt-2 text-sm text-gray-400">Liên hệ: contact@tournament.com</p>
-    </footer>
+  <footer class="bg-dark text-white py-3 mt-5 text-center border-top">
+    <div class="container">
+      © Giải Cờ AE • Liên hệ: <a href="tel:090xxxxxxx" class="text-warning text-decoration-none">090-xxx-xxxx</a>
+    </div>
+  </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
